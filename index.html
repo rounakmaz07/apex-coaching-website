@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE APEX Coaching Centre | Barasat, West Bengal</title>
+    <link rel="icon" type="image/png" href="images/apex-logo.png.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- TOP SCROLL PROGRESS BAR -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- CREATIVE WELCOME POP-UP MODAL -->
+    <div class="modal-backdrop" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="modal-card welcome-card">
+            <div class="welcome-glow"></div>
+            <button type="button" class="modal-close" id="close-welcome-btn" aria-label="Close Welcome Popup">&times;</button>
+
+            <div class="welcome-emblem">
+                <span class="logo-placeholder">
+                    <img src="images/apex-logo.png.png" alt="THE APEX Coaching Centre Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="logo-letter-fallback">A</span>
+                </span>
+            </div>
+
+            <div class="welcome-pill">Established 2021 &bull; Barasat</div>
+            <h2 id="welcome-title">Welcome to <span>THE APEX</span></h2>
+            <p class="welcome-subtitle">
+                A dedicated academic coaching centre in Barasat focused on strong conceptual clarity, personal mentorship, and a supportive learning environment for every student.
+            </p>
+
+            <div class="welcome-actions">
+                <button type="button" class="btn-primary" id="continue-explore-btn">Continue to Explore</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGN IN / CREATE ACCOUNT MODAL -->
+    <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-card ref-auth-card">
+            <div class="ref-modal-header">
+                <span class="ref-modal-title" id="auth-modal-title">SIGN IN</span>
+                <button type="button" class="ref-close-btn" id="close-auth-btn" aria-label="Close Account Modal">CLOSE</button>
+            </div>
+
+            <div id="auth-forms-container">
+                <!-- SIGN IN FORM -->
+                <form id="login-form" class="ref-auth-form">
+                    <div class="ref-field">
+                        <label for="login-email">Email or Login ID <span class="req-star">*</span></label>
+                        <input type="text" id="login-email" placeholder="Enter your email or login ID" required>
+                    </div>
+
+                    <div class="ref-field">
+                        <label for="login-password">Password <span class="req-star">*</span></label>
+                        <input type="password" id="login-password" placeholder="Enter your password" required>
+                    </div>
+
+                    <div class="human-verify-box">
+                        <div class="human-verify-top">
+                            <span class="human-verify-label">Human Verification <span class="req-star">*</span></span>
+                            <button type="button" class="refresh-challenge-btn" id="refresh-challenge-btn">New Check</button>
+                        </div>
+                        <p class="human-challenge-text">Solve to confirm you are human: <strong id="human-question">3 + 9 = ?</strong></p>
+                        <input type="number" id="human-answer" placeholder="Enter answer" required>
+                    </div>
+
+                    <div class="human-error-msg" id="human-error-msg"></div>
+
+                    <button type="submit" class="ref-login-btn">LOGIN</button>
+
+                    <button type="button" class="ref-forgot-link" id="forgot-password-btn">Forgot your password?</button>
+                    <div class="ref-info-note" id="forgot-password-note"></div>
+
+                    <div class="auth-divider"><span>OR CONTINUE WITH</span></div>
+                    <div class="social-auth-row">
+                        <button type="button" class="social-btn google-btn" id="google-auth-btn">
+                            <span class="social-badge">G</span>
+                            <span>Google / Gmail</span>
+                        </button>
+                        <button type="button" class="social-btn facebook-btn" id="facebook-auth-btn">
+                            <span class="social-badge">f</span>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="ref-create-btn" id="switch-to-create-btn">CREATE AN ACCOUNT</button>
+                </form>
+
+                <!-- CREATE ACCOUNT FORM -->
+                <form id="signup-form" class="ref-auth-form hidden">
+                    <div class="ref-field">
+                        <label for="signup-login-id">Email or Login ID <span class="req-star">*</span></label>
+                        <input type="text" id="signup-login-id" placeholder="Enter email or student ID" required>
+                    </div>
+
+                    <div class="ref-field">
+                        <label for="signup-password">Create Strong Password <span class="req-star">*</span></label>
+                        <input type="password" id="signup-password" placeholder="Create a strong password" required>
+                        <ul class="password-rules" id="password-rules">
+                            <li id="rule-len">At least 8 characters</li>
+                            <li id="rule-upper">At least 1 uppercase letter (A–Z)</li>
+                            <li id="rule-lower">At least 1 lowercase letter (a–z)</li>
+                            <li id="rule-num">At least 1 number (0–9)</li>
+                            <li id="rule-sym">At least 1 special character (!@#$...)</li>
+                        </ul>
+                    </div>
+
+                    <div class="ref-field">
+                        <label for="signup-confirm-password">Confirm Password <span class="req-star">*</span></label>
+                        <input type="password" id="signup-confirm-password" placeholder="Re-enter strong password" required>
+                    </div>
+
+                    <div class="human-error-msg" id="signup-error-msg"></div>
+
+                    <button type="submit" class="ref-login-btn">CREATE ACCOUNT</button>
+
+                    <div class="auth-divider"><span>OR SIGN UP WITH</span></div>
+                    <div class="social-auth-row">
+                        <button type="button" class="social-btn google-btn" id="google-signup-btn">
+                            <span class="social-badge">G</span>
+                            <span>Google / Gmail</span>
+                        </button>
+                        <button type="button" class="social-btn facebook-btn" id="facebook-signup-btn">
+                            <span class="social-badge">f</span>
+                            <span>Facebook</span>
+                        </button>
+                    </div>
+
+                    <button type="button" class="ref-create-btn" id="switch-to-login-btn">BACK TO SIGN IN</button>
+                </form>
+            </div>
+
+            <!-- SIGNED-IN PROFILE SUMMARY VIEW -->
+            <div id="auth-profile-view" class="hidden">
+                <div class="profile-summary-box">
+                    <div class="profile-initials" id="profile-initials">AP</div>
+                    <div>
+                        <h4 id="profile-display-name">APEX Learner</h4>
+                        <span class="profile-role-tag" id="profile-display-method">Verified Account</span>
+                        <p id="profile-display-id">learner@apexcoaching.in</p>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <a href="#contact" class="ref-login-btn profile-go-link" id="go-to-enquiry-btn">Proceed to Enquiry Form</a>
+                    <button type="button" class="btn-logout" id="logout-btn">Sign Out</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand">
+                <div class="logo-placeholder">
+                    <img src="images/apex-logo.png.png" alt="THE APEX Coaching Centre Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="logo-letter-fallback">A</span>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">THE APEX</span>
+                    <span class="brand-subtitle">Coaching Centre</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active-link">Home</a>
+                <a href="#about" class="nav-link">About Us</a>
+                <a href="#departments" class="nav-link">Departments</a>
+                <a href="#courses" class="nav-link">Courses</a>
+                <a href="#faculty" class="nav-link">Faculty</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#contact" class="btn-enquire nav-link">Enquire Now</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="profile-icon-btn" id="profile-trigger-btn" aria-label="Student Account Portal" title="Sign In / Account">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="profile-status-dot" id="profile-status-dot"></span>
+                    <span class="profile-btn-label" id="profile-btn-label">Sign In</span>
+                </button>
+
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-bg-accent"></div>
+        <div class="container hero-container">
+            <div class="hero-content reveal-item">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    Established 2021 &bull; Barasat, West Bengal
+                </div>
+
+                <h1 class="hero-title">
+                    Empowering Minds,<br>
+                    <span class="highlight-text">Creating Futures.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Welcome to <strong>THE APEX Coaching Centre</strong>—a dedicated academic institution committed to building strong conceptual foundations, individual attention, and confident learners across Classes IX to XII and competitive entrance examinations.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn-primary">Explore Courses</a>
+                    <a href="#about" class="btn-secondary">Learn About APEX</a>
+                </div>
+            </div>
+
+            <div class="hero-card reveal-item reveal-delay-1">
+                <div class="hero-card-header">
+                    <span class="card-tag">Academic Scope</span>
+                    <h3>Focused Guidance Under One Roof</h3>
+                </div>
+
+                <div class="hero-highlights">
+                    <div class="highlight-item">
+                        <div class="highlight-icon navy-icon">IX–XII</div>
+                        <div>
+                            <h4>School Academics</h4>
+                            <p>WB Board, CBSE &amp; ICSE Curriculum</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <div class="highlight-icon royal-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h4>Subjects Provided</h4>
+                            <p>Physics, Chemistry, Mathematics &amp; Biology</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-item">
+                        <div class="highlight-icon green-icon">EXAM</div>
+                        <div>
+                            <h4>Competitive Preparation</h4>
+                            <p>Focused coaching for JEE &amp; NEET</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-card-footer">
+                    <span>Open Mon – Sun: 9:00 AM – 9:00 PM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT APEX SECTION -->
+    <section id="about" class="section about-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Who We Are</span>
+                <h2 class="section-title">About THE APEX Coaching Centre</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text-card reveal-item">
+                    <div class="est-pill">Serving Learners Since 2021</div>
+                    <h3>Building Strong Foundations Through Dedicated Teaching</h3>
+                    <p>
+                        APEX Coaching Centre is a multi-disciplinary educational institution dedicated to providing quality academic guidance and empowering students to achieve their educational goals. With experienced educators across various subjects, Apex aims to create a supportive and engaging learning environment.
+                    </p>
+                    <p>
+                        Through dedicated teaching, individual attention and a student-focused approach, Apex strives to strengthen academic foundations, develop confidence and inspire students to reach their full potential.
+                    </p>
+
+                    <div class="about-pillars">
+                        <div class="pillar">
+                            <span class="pillar-check">&#10003;</span>
+                            <span>Individual Student Attention</span>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-check">&#10003;</span>
+                            <span>Concept-Driven Learning</span>
+                        </div>
+                        <div class="pillar">
+                            <span class="pillar-check">&#10003;</span>
+                            <span>Dedicated Subject Specialists</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-card reveal-item reveal-delay-1">
+                    <div class="mission-header">
+                        <span class="mission-badge">Our Purpose</span>
+                        <h3>Mission Statement</h3>
+                    </div>
+                    <blockquote class="mission-quote">
+                        &ldquo;To provide quality, accessible and comprehensive education that empowers students to achieve academic excellence. At Apex Coaching Centre, our mission is to nurture curiosity, strengthen conceptual understanding and develop confidence through dedicated teaching, personalised guidance and a supportive learning environment. We strive to help every student recognise their potential and build a strong foundation for future success.&rdquo;
+                    </blockquote>
+                    <div class="mission-footer">
+                        <span class="location-note">PFGH+7XJ, Helabattala, Noapara, Barasat, West Bengal 700124</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACADEMIC DEPARTMENTS SECTION -->
+    <section id="departments" class="section departments-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Academic Wings</span>
+                <h2 class="section-title">Our Academic Departments</h2>
+                <p class="section-subtitle">
+                    Offering specialized instruction across our core Science &amp; Mathematics departments, each led by an independent subject educator.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="dept-grid">
+                <div class="dept-card reveal-item">
+                    <div class="dept-card-top">
+                        <div class="dept-icon physics-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="2"></circle>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" transform="rotate(45 12 12)"></path>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" transform="rotate(-45 12 12)"></path>
+                            </svg>
+                        </div>
+                        <span class="status-active">Core Subject</span>
+                    </div>
+                    <h3>Physics</h3>
+                    <p>Conceptual clarity, mathematical problem-solving, and analytical mastery for board exams and competitive entrances.</p>
+                    <div class="dept-meta">Classes IX–XII &bull; JEE / NEET</div>
+                </div>
+
+                <div class="dept-card reveal-item reveal-delay-1">
+                    <div class="dept-card-top">
+                        <div class="dept-icon chemistry-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 3h6"></path>
+                                <path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"></path>
+                                <path d="M8.5 14h7"></path>
+                            </svg>
+                        </div>
+                        <span class="status-active">Core Subject</span>
+                    </div>
+                    <h3>Chemistry</h3>
+                    <p>Structured guidance across Physical, Organic, and Inorganic Chemistry with strong emphasis on fundamentals and reaction mechanisms.</p>
+                    <div class="dept-meta">Classes IX–XII &bull; JEE / NEET</div>
+                </div>
+
+                <div class="dept-card reveal-item reveal-delay-2">
+                    <div class="dept-card-top">
+                        <div class="dept-icon math-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="6" x2="19" y2="6"></line>
+                                <path d="M9 6v12"></path>
+                                <path d="M15 6v9a3 3 0 0 0 3 3"></path>
+                            </svg>
+                        </div>
+                        <span class="status-active">Core Subject</span>
+                    </div>
+                    <h3>Mathematics</h3>
+                    <p>Step-by-step logical reasoning, calculus, algebra, and intensive practice designed to build speed and accuracy.</p>
+                    <div class="dept-meta">Classes IX–XII &bull; JEE</div>
+                </div>
+
+                <div class="dept-card reveal-item reveal-delay-3">
+                    <div class="dept-card-top">
+                        <div class="dept-icon bio-bg">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                                <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                            </svg>
+                        </div>
+                        <span class="status-active">Core Subject</span>
+                    </div>
+                    <h3>Biology</h3>
+                    <p>In-depth NCERT &amp; board-aligned life sciences instruction, diagram mastery, and targeted medical entrance preparation.</p>
+                    <div class="dept-meta">Classes IX–XII &bull; NEET</div>
+                </div>
+            </div>
+
+            <div class="upcoming-box reveal-item">
+                <span class="upcoming-badge">Future Expansion</span>
+                <h3>More Courses Coming Soon</h3>
+                <p>
+                    We are continuously expanding our academic offerings. Additional subjects and courses will be announced soon.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES & PROGRAMMES SECTION -->
+    <section id="courses" class="section courses-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Academic Programmes</span>
+                <h2 class="section-title">Courses &amp; Curriculum Tracks</h2>
+                <p class="section-subtitle">
+                    Structured academic pathways tailored to school board requirements and national entrance examinations.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="courses-grid">
+                <div class="course-card reveal-item">
+                    <div class="course-badge navy-badge">Secondary Foundation</div>
+                    <h3>Class IX &amp; Class X</h3>
+                    <p class="course-desc">
+                        Building rock-solid conceptual understanding in Science and Mathematics to prepare students for their first major board examinations.
+                    </p>
+                    <ul class="course-list">
+                        <li>Class IX Comprehensive Academic Guidance</li>
+                        <li>Class X Board Exam Preparation</li>
+                        <li>Core Focus: Physics, Chemistry, Maths &amp; Biology</li>
+                        <li>Regular Concept Clarity &amp; Doubt Sessions</li>
+                    </ul>
+                    <a href="#contact" class="course-link">Enquire for Class IX–X &rarr;</a>
+                </div>
+
+                <div class="course-card featured-course reveal-item reveal-delay-1">
+                    <div class="course-badge royal-badge">Higher Secondary</div>
+                    <h3>Class XI &amp; Class XII</h3>
+                    <p class="course-desc">
+                        In-depth subject specialization designed to help senior secondary students master complex theories, numericals, and board exam patterns.
+                    </p>
+                    <ul class="course-list">
+                        <li>Class XI Science &amp; Mathematics Foundations</li>
+                        <li>Class XII Board Readiness &amp; Intensive Practice</li>
+                        <li>Dedicated Instruction per Individual Subject</li>
+                        <li>Board-Specific Syllabus Coverage</li>
+                    </ul>
+                    <a href="#contact" class="course-link">Enquire for Class XI–XII &rarr;</a>
+                </div>
+
+                <div class="course-card reveal-item reveal-delay-2">
+                    <div class="course-badge green-badge">Entrance Preparation</div>
+                    <h3>JEE &amp; NEET Coaching</h3>
+                    <p class="course-desc">
+                        Targeted analytical training and high-yield problem-solving strategies for aspiring engineering and medical entrance candidates.
+                    </p>
+                    <ul class="course-list">
+                        <li>JEE (Engineering) Physics, Chemistry &amp; Maths</li>
+                        <li>NEET (Medical) Physics, Chemistry &amp; Biology</li>
+                        <li>Application-Oriented Numerical Practice</li>
+                        <li>Aligned with Class XI–XII School Curriculum</li>
+                    </ul>
+                    <a href="#contact" class="course-link">Enquire for JEE / NEET &rarr;</a>
+                </div>
+            </div>
+
+            <div class="boards-bar reveal-item">
+                <div class="boards-label">Curriculum Alignment Across Major Boards:</div>
+                <div class="boards-list">
+                    <span class="board-chip">West Bengal Board (WBBSE / WBCHSE)</span>
+                    <span class="board-chip">CBSE Board</span>
+                    <span class="board-chip">ICSE / ISC Board</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE APEX SECTION -->
+    <section id="why-apex" class="section why-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Our Philosophy</span>
+                <h2 class="section-title">Why Students Choose THE APEX</h2>
+                <p class="section-subtitle">
+                    A student-centred learning environment built around personal mentorship, conceptual clarity, and academic discipline.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal-item">
+                    <div class="why-number">01</div>
+                    <h3>Individual Student Attention</h3>
+                    <p>Focused guidance that respects each learner's pace, helping students overcome subject fear and build genuine confidence.</p>
+                </div>
+
+                <div class="why-card reveal-item reveal-delay-1">
+                    <div class="why-number">02</div>
+                    <h3>Dedicated Subject Specialists</h3>
+                    <p>Each core subject is taught independently by an experienced educator specialized in their respective discipline.</p>
+                </div>
+
+                <div class="why-card reveal-item reveal-delay-2">
+                    <div class="why-number">03</div>
+                    <h3>Strong Conceptual Foundations</h3>
+                    <p>Rather than rote memorization, we emphasize deep understanding of core principles so students can solve unfamiliar problems with ease.</p>
+                </div>
+
+                <div class="why-card reveal-item reveal-delay-3">
+                    <div class="why-number">04</div>
+                    <h3>Supportive Learning Environment</h3>
+                    <p>An encouraging, accessible academic atmosphere open 7 days a week (9:00 AM – 9:00 PM) at PFGH+7XJ, Helabattala, Noapara, Barasat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTY SECTION WITH SUBJECT TEACHER PICS, NAMES & PHONE NUMBERS -->
+    <section id="faculty" class="section faculty-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Our Educators</span>
+                <h2 class="section-title">Dedicated Department Faculty</h2>
+                <p class="section-subtitle">
+                    Each subject at THE APEX is led independently by a dedicated teacher, allowing students to connect directly with their subject mentor.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="faculty-grid">
+                <div class="faculty-card reveal-item">
+                    <div class="teacher-photo-frame navy-ring">
+                        <img src="images/physics-teacher.jpg.jpg" alt="Subhajit Sir - Physics Teacher" class="teacher-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="teacher-photo-fallback navy-bg">
+                            <span class="teacher-logo-badge">PHY</span>
+                            <span>Subhajit Sir</span>
+                        </div>
+                    </div>
+                    <span class="faculty-dept">Department of Physics</span>
+                    <h3 class="faculty-name">Subhajit Sir</h3>
+                    <a href="tel:+918777477296" class="faculty-phone">&#128222; +91 87774 77296</a>
+                    <p>Dedicated mentorship for Class IX–XII Physics and JEE/NEET conceptual &amp; numerical preparation.</p>
+                    <a href="#contact" class="faculty-contact-btn">Enquire for Physics Classes</a>
+                </div>
+
+                <div class="faculty-card reveal-item reveal-delay-1">
+                    <div class="teacher-photo-frame royal-ring">
+                        <img src="images/chemistry-teacher.jpg.jpeg" alt="Subhamoy Sir - Chemistry Teacher" class="teacher-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="teacher-photo-fallback royal-bg">
+                            <span class="teacher-logo-badge">CHEM</span>
+                            <span>Subhamoy Sir</span>
+                        </div>
+                    </div>
+                    <span class="faculty-dept">Department of Chemistry</span>
+                    <h3 class="faculty-name">Subhamoy Sir</h3>
+                    <a href="tel:+917980816867" class="faculty-phone">&#128222; +91 79808 16867</a>
+                    <p>Dedicated mentorship for Physical, Organic &amp; Inorganic Chemistry across school boards and entrance exams.</p>
+                    <a href="#contact" class="faculty-contact-btn">Enquire for Chemistry Classes</a>
+                </div>
+
+                <div class="faculty-card reveal-item reveal-delay-2">
+                    <div class="teacher-photo-frame navy-ring">
+                        <img src="images/math-teacher.jpg.jpg" alt="Mathematics Teacher" class="teacher-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="teacher-photo-fallback navy-bg">
+                            <span class="teacher-logo-badge">MATH</span>
+                            <span>Mathematics</span>
+                        </div>
+                    </div>
+                    <span class="faculty-dept">Department of Mathematics</span>
+                    <h3 class="faculty-name">Mathematics Educator</h3>
+                    <a href="tel:+919836653839" class="faculty-phone">&#128222; +91 98366 53839</a>
+                    <p>Dedicated mentorship building analytical problem-solving and board &amp; JEE mathematical precision.</p>
+                    <a href="#contact" class="faculty-contact-btn">Enquire for Maths Classes</a>
+                </div>
+
+                <div class="faculty-card reveal-item reveal-delay-3">
+                    <div class="teacher-photo-frame green-ring">
+                        <img src="images/biology-teacher.jpg.jpg" alt="Biology Teacher" class="teacher-photo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="teacher-photo-fallback green-bg">
+                            <span class="teacher-logo-badge">BIO</span>
+                            <span>Biology</span>
+                        </div>
+                    </div>
+                    <span class="faculty-dept">Department of Biology</span>
+                    <h3 class="faculty-name">Biology Educator</h3>
+                    <a href="tel:+917797628911" class="faculty-phone">&#128222; +91 77976 28911</a>
+                    <p>Dedicated mentorship for Class IX–XII Life Sciences, NCERT mastery, and NEET medical preparation.</p>
+                    <a href="#contact" class="faculty-contact-btn">Enquire for Biology Classes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION (COLLAGE) -->
+    <section id="gallery" class="section gallery-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <h2 class="section-title">Gallery</h2>
+                <p class="section-subtitle">
+                    This is simply a wall of memories from THE APEX—everyday moments, classroom spirit, and time spent together.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+           <div class="gallery-collage" id="gallery-collage">
+                <div class="collage-tile reveal-item"><img src="images/gallery-1.jpg.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-2.jpg.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-3.jpg.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-4.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-5.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-6.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-7.jpg.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-8.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-9.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-10.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-11.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-12.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-13.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-14.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-15.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-16.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-17.jpg.jpg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-18.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-19.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-20.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-21.jpg.jpeg" alt="THE APEX wall of memories"></div>
+                <div class="collage-tile reveal-item"><img src="images/gallery-22.jpg.jpg" alt="THE APEX wall of memories"></div>
+            </div>
+
+
+    <!-- CONTACT & ENQUIRY SECTION (SIGN-IN TRIGGERED ON SUBMIT) -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <div class="section-header reveal-item">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Visit or Enquire at THE APEX</h2>
+                <p class="section-subtitle">
+                    Fill out your enquiry below—signing in is required when you submit—or visit our centre in Barasat.
+                </p>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-card reveal-item">
+                    <h3>Centre Information</h3>
+
+                    <div class="info-item">
+                        <div class="info-icon">&#128205;</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>PFGH+7XJ, Helabattala, Noapara, Barasat, West Bengal 700124</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">&#128338;</div>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>9:00 AM – 9:00 PM (Monday to Sunday)</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">&#128222;</div>
+                        <div>
+                            <h4>Department Enquiries</h4>
+                            <p>Direct teacher contact numbers are listed per subject in the Faculty section.</p>
+                        </div>
+                    </div>
+
+                    <div class="map-wrapper">
+                        <iframe
+                            title="THE APEX Coaching Centre Location - PFGH+7XJ, Helabattala, Noapara, Barasat, West Bengal 700124"
+                            src="https://www.google.com/maps?q=PFGH%2B7XJ%2C+Helabattala%2C+Noapara%2C+Barasat%2C+West+Bengal+700124&output=embed"
+                            width="100%"
+                            height="210"
+                            style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="contact-form-card reveal-item reveal-delay-1">
+                    <div class="form-card-top">
+                        <div>
+                            <h3>Student Admission &amp; Subject Query</h3>
+                            <p class="form-sub">Enter your details below—signing in is required when you submit.</p>
+                        </div>
+                        <span class="portal-badge locked" id="enquiry-portal-badge">Sign In on Submit</span>
+                    </div>
+
+                    <form id="enquiry-form" class="enquiry-form">
+                        <div class="signed-in-banner hidden" id="signed-in-banner">
+                            <span>Submitting as <strong id="form-user-name">Student</strong></span>
+                            <button type="button" class="link-switch-user" id="switch-account-btn">Switch Account</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-name">Student Full Name</label>
+                            <input type="text" id="student-name" placeholder="Enter student's name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="student-class">Current Class</label>
+                                <select id="student-class" required>
+                                    <option value="">Select Class</option>
+                                    <option value="Class IX">Class IX</option>
+                                    <option value="Class X">Class X</option>
+                                    <option value="Class XI">Class XI</option>
+                                    <option value="Class XII">Class XII</option>
+                                    <option value="JEE / NEET Target">JEE / NEET Target</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="student-board">Education Board</label>
+                                <select id="student-board" required>
+                                    <option value="">Select Board</option>
+                                    <option value="West Bengal Board">West Bengal Board</option>
+                                    <option value="CBSE">CBSE</option>
+                                    <option value="ICSE / ISC">ICSE / ISC</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-subject">Preferred Subject / Department</label>
+                            <select id="student-subject" required>
+                                <option value="">Select Subject</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Mathematics">Mathematics</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Multiple Subjects">Multiple Subjects</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-phone">Phone / WhatsApp Number</label>
+                            <input type="tel" id="student-phone" placeholder="Enter contact number" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="student-query">Your Question or Batch Timing Preference (Optional)</label>
+                            <textarea id="student-query" rows="3" placeholder="Write any specific question for the faculty..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Submit Enquiry</button>
+                        <div id="form-feedback" class="form-feedback"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Gallery Photo Preview">
+        <div class="modal-card lightbox-card">
+            <button type="button" class="modal-close lightbox-close" id="close-lightbox-btn" aria-label="Close Preview">&times;</button>
+            <div class="lightbox-stage">
+                <button type="button" class="lightbox-nav prev" id="lightbox-prev-btn" aria-label="Previous Photo">&#8249;</button>
+                <img src="" alt="THE APEX wall of memories" id="lightbox-img" class="lightbox-img">
+                <button type="button" class="lightbox-nav next" id="lightbox-next-btn" aria-label="Next Photo">&#8250;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="brand">
+                    <div class="logo-placeholder">
+                        <img src="images/apex-logo.png.png" alt="THE APEX Coaching Centre Logo" class="brand-logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <span class="logo-letter-fallback">A</span>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-title text-white">THE APEX</span>
+                        <span class="brand-subtitle text-yellow">Coaching Centre</span>
+                    </div>
+                </div>
+                <p class="footer-tagline">Empowering Minds, Creating Futures.</p>
+                <p class="footer-desc">
+                    Dedicated academic guidance for Classes IX–XII (WB Board, CBSE, ICSE) and JEE / NEET preparation in Barasat.
+                </p>
+                <button type="button" class="footer-welcome-trigger" id="reopen-welcome-btn">View Welcome Screen</button>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#departments">Departments</a>
+                <a href="#courses">Courses</a>
+                <a href="#faculty">Faculty</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Visit Us</h4>
+                <p>PFGH+7XJ, Helabattala, Noapara, Barasat, West Bengal 700124</p>
+                <p><strong>Hours:</strong> Mon – Sun, 9:00 AM – 9:00 PM</p>
+                <p><strong>Established:</strong> 2021</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 THE APEX Coaching Centre. All Rights Reserved. | Concept Demonstration</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
