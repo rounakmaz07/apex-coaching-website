@@ -5,15 +5,17 @@ const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const navMenu = document.getElementById('nav-menu');
 const navLinks = document.querySelectorAll('.nav-link');
 
-mobileMenuBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-    mobileMenuBtn.classList.toggle('open');
-});
+if (mobileMenuBtn && navMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileMenuBtn.classList.toggle('open');
+    });
+}
 
 navLinks.forEach((link) => {
     link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
-        mobileMenuBtn.classList.remove('open');
+        if (navMenu) navMenu.classList.remove('active');
+        if (mobileMenuBtn) mobileMenuBtn.classList.remove('open');
     });
 });
 
@@ -91,11 +93,11 @@ const continueExploreBtn = document.getElementById('continue-explore-btn');
 const reopenWelcomeBtn = document.getElementById('reopen-welcome-btn');
 
 function openWelcomeModal() {
-    welcomeModal.classList.add('open');
+    if (welcomeModal) welcomeModal.classList.add('open');
 }
 
 function closeWelcomeModal() {
-    welcomeModal.classList.remove('open');
+    if (welcomeModal) welcomeModal.classList.remove('open');
     sessionStorage.setItem('apexWelcomeSeen', 'true');
 }
 
@@ -105,15 +107,17 @@ if (!sessionStorage.getItem('apexWelcomeSeen')) {
     });
 }
 
-closeWelcomeBtn.addEventListener('click', closeWelcomeModal);
-continueExploreBtn.addEventListener('click', closeWelcomeModal);
-reopenWelcomeBtn.addEventListener('click', openWelcomeModal);
+if (closeWelcomeBtn) closeWelcomeBtn.addEventListener('click', closeWelcomeModal);
+if (continueExploreBtn) continueExploreBtn.addEventListener('click', closeWelcomeModal);
+if (reopenWelcomeBtn) reopenWelcomeBtn.addEventListener('click', openWelcomeModal);
 
-welcomeModal.addEventListener('click', (e) => {
-    if (e.target === welcomeModal) {
-        closeWelcomeModal();
-    }
-});
+if (welcomeModal) {
+    welcomeModal.addEventListener('click', (e) => {
+        if (e.target === welcomeModal) {
+            closeWelcomeModal();
+        }
+    });
+}
 
 // =========================================
 // 4. SIGN IN / CREATE ACCOUNT WITH HUMAN CHECK
@@ -229,55 +233,59 @@ function syncAuthUI() {
     const studentNameInput = document.getElementById('student-name');
 
     if (user) {
-        profileTriggerBtn.classList.add('logged-in');
-        profileBtnLabel.textContent = user.name.split(' ')[0];
+        if (profileTriggerBtn) profileTriggerBtn.classList.add('logged-in');
+        if (profileBtnLabel) profileBtnLabel.textContent = user.name.split(' ')[0];
 
-        enquiryPortalBadge.textContent = 'Signed In';
-        enquiryPortalBadge.classList.remove('locked');
-        enquiryPortalBadge.classList.add('unlocked');
+        if (enquiryPortalBadge) {
+            enquiryPortalBadge.textContent = 'Signed In';
+            enquiryPortalBadge.classList.remove('locked');
+            enquiryPortalBadge.classList.add('unlocked');
+        }
 
-        signedInBanner.classList.remove('hidden');
-        formUserName.textContent = `${user.name} (${user.method})`;
+        if (signedInBanner) signedInBanner.classList.remove('hidden');
+        if (formUserName) formUserName.textContent = `${user.name} (${user.method})`;
 
         if (studentNameInput && !studentNameInput.value.trim()) {
             studentNameInput.value = user.name;
         }
 
-        authFormsContainer.classList.add('hidden');
-        authProfileView.classList.remove('hidden');
-        authModalTitle.textContent = 'MY ACCOUNT';
+        if (authFormsContainer) authFormsContainer.classList.add('hidden');
+        if (authProfileView) authProfileView.classList.remove('hidden');
+        if (authModalTitle) authModalTitle.textContent = 'MY ACCOUNT';
 
-        profileInitials.textContent = getInitials(user.name);
-        profileDisplayName.textContent = user.name;
-        profileDisplayMethod.textContent = user.method;
-        profileDisplayId.textContent = user.id;
+        if (profileInitials) profileInitials.textContent = getInitials(user.name);
+        if (profileDisplayName) profileDisplayName.textContent = user.name;
+        if (profileDisplayMethod) profileDisplayMethod.textContent = user.method;
+        if (profileDisplayId) profileDisplayId.textContent = user.id;
     } else {
-        profileTriggerBtn.classList.remove('logged-in');
-        profileBtnLabel.textContent = 'Sign In';
+        if (profileTriggerBtn) profileTriggerBtn.classList.remove('logged-in');
+        if (profileBtnLabel) profileBtnLabel.textContent = 'Sign In';
 
-        enquiryPortalBadge.textContent = 'Sign In on Submit';
-        enquiryPortalBadge.classList.remove('unlocked');
-        enquiryPortalBadge.classList.add('locked');
+        if (enquiryPortalBadge) {
+            enquiryPortalBadge.textContent = 'Human Check Required';
+            enquiryPortalBadge.classList.remove('unlocked');
+            enquiryPortalBadge.classList.add('locked');
+        }
 
-        signedInBanner.classList.add('hidden');
-        authFormsContainer.classList.remove('hidden');
-        authProfileView.classList.add('hidden');
+        if (signedInBanner) signedInBanner.classList.add('hidden');
+        if (authFormsContainer) authFormsContainer.classList.remove('hidden');
+        if (authProfileView) authProfileView.classList.add('hidden');
         showLoginView();
     }
 }
 
 function showLoginView() {
-    authModalTitle.textContent = 'SIGN IN';
-    loginForm.classList.remove('hidden');
-    signupForm.classList.add('hidden');
+    if (authModalTitle) authModalTitle.textContent = 'SIGN IN';
+    if (loginForm) loginForm.classList.remove('hidden');
+    if (signupForm) signupForm.classList.add('hidden');
     if (forgotPasswordNote) forgotPasswordNote.textContent = '';
     generateHumanChallenge();
 }
 
 function showCreateAccountView() {
-    authModalTitle.textContent = 'CREATE AN ACCOUNT';
-    loginForm.classList.add('hidden');
-    signupForm.classList.remove('hidden');
+    if (authModalTitle) authModalTitle.textContent = 'CREATE AN ACCOUNT';
+    if (loginForm) loginForm.classList.add('hidden');
+    if (signupForm) signupForm.classList.remove('hidden');
     if (signupErrorMsg) signupErrorMsg.textContent = '';
     if (signupPasswordInput) checkPasswordStrength(signupPasswordInput.value);
 }
@@ -290,13 +298,15 @@ function openAuthModal(mode = 'login') {
         } else {
             showLoginView();
         }
+    } else {
+        showLoginView();
     }
-    authModal.classList.add('open');
+    if (authModal) authModal.classList.add('open');
 }
 
 function closeAuthModal() {
     pendingEnquirySubmission = false;
-    authModal.classList.remove('open');
+    if (authModal) authModal.classList.remove('open');
 }
 
 function completeSignIn(name, id, method) {
@@ -304,7 +314,7 @@ function completeSignIn(name, id, method) {
     const userObj = { name: cleanName, id: id.trim() || 'learner@apexcoaching.in', method };
     localStorage.setItem('apexCurrentUser', JSON.stringify(userObj));
     syncAuthUI();
-    authModal.classList.remove('open');
+    if (authModal) authModal.classList.remove('open');
 
     if (pendingEnquirySubmission) {
         pendingEnquirySubmission = false;
@@ -312,107 +322,123 @@ function completeSignIn(name, id, method) {
     }
 }
 
-profileTriggerBtn.addEventListener('click', () => {
-    pendingEnquirySubmission = false;
-    openAuthModal('login');
-});
-
-closeAuthBtn.addEventListener('click', closeAuthModal);
-
-authModal.addEventListener('click', (e) => {
-    if (e.target === authModal) {
-        closeAuthModal();
-    }
-});
-
-switchToCreateBtn.addEventListener('click', showCreateAccountView);
-switchToLoginBtn.addEventListener('click', showLoginView);
-refreshChallengeBtn.addEventListener('click', generateHumanChallenge);
-
-forgotPasswordBtn.addEventListener('click', () => {
-    const enteredId = document.getElementById('login-email').value.trim();
-    forgotPasswordNote.textContent = enteredId
-        ? `Password recovery instructions are sent to ${enteredId} once backend email service is connected.`
-        : 'Enter your Email or Login ID above to request password recovery.';
-});
-
-loginForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const loginId = document.getElementById('login-email').value.trim();
-    const userAnswer = Number(humanAnswerInput.value);
-
-    if (!loginId) {
-        humanErrorMsg.textContent = 'Please enter your Email or Login ID.';
-        return;
-    }
-
-    if (Number.isNaN(userAnswer) || userAnswer !== expectedHumanAnswer) {
-        humanErrorMsg.textContent = 'Incorrect human verification answer. Please try again.';
-        generateHumanChallenge();
-        return;
-    }
-
-    humanErrorMsg.textContent = '';
-    const derivedName = loginId.includes('@') ? loginId.split('@')[0].replace(/[._-]+/g, ' ') : loginId;
-    completeSignIn(derivedName, loginId, 'Account Login');
-});
-
-signupForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const loginId = signupLoginIdInput.value.trim();
-    const pw = signupPasswordInput.value;
-    const confirmPw = signupConfirmPasswordInput.value;
-
-    if (!loginId) {
-        signupErrorMsg.textContent = 'Please enter an Email or Login ID.';
-        return;
-    }
-
-    if (!checkPasswordStrength(pw)) {
-        signupErrorMsg.textContent = 'Please meet all strong password requirements listed above.';
-        return;
-    }
-
-    if (pw !== confirmPw) {
-        signupErrorMsg.textContent = 'Passwords do not match.';
-        return;
-    }
-
-    signupErrorMsg.textContent = '';
-    const derivedName = loginId.includes('@') ? loginId.split('@')[0].replace(/[._-]+/g, ' ') : loginId;
-    completeSignIn(derivedName, loginId, 'New Account');
-});
-
-function handleSocialAuth(provider) {
-    const isGoogle = provider === 'Google';
-    completeSignIn(
-        isGoogle ? 'APEX Student (Google)' : 'APEX Student (Facebook)',
-        isGoogle ? 'student.gmail@apexcoaching.in' : 'student.fb@apexcoaching.in',
-        isGoogle ? 'Google / Gmail' : 'Facebook'
-    );
+if (profileTriggerBtn) {
+    profileTriggerBtn.addEventListener('click', () => {
+        pendingEnquirySubmission = false;
+        openAuthModal('login');
+    });
 }
 
-googleAuthBtn.addEventListener('click', () => handleSocialAuth('Google'));
-facebookAuthBtn.addEventListener('click', () => handleSocialAuth('Facebook'));
-googleSignupBtn.addEventListener('click', () => handleSocialAuth('Google'));
-facebookSignupBtn.addEventListener('click', () => handleSocialAuth('Facebook'));
+if (closeAuthBtn) closeAuthBtn.addEventListener('click', closeAuthModal);
 
-goToEnquiryBtn.addEventListener('click', () => {
-    pendingEnquirySubmission = false;
-    authModal.classList.remove('open');
-});
+if (authModal) {
+    authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) {
+            closeAuthModal();
+        }
+    });
+}
 
-logoutBtn.addEventListener('click', () => {
-    localStorage.removeItem('apexCurrentUser');
-    pendingEnquirySubmission = false;
-    syncAuthUI();
-    authModal.classList.remove('open');
-});
+if (switchToCreateBtn) switchToCreateBtn.addEventListener('click', showCreateAccountView);
+if (switchToLoginBtn) switchToLoginBtn.addEventListener('click', showLoginView);
+if (refreshChallengeBtn) refreshChallengeBtn.addEventListener('click', generateHumanChallenge);
 
-switchAccountBtn.addEventListener('click', () => {
-    pendingEnquirySubmission = false;
-    openAuthModal('login');
-});
+if (forgotPasswordBtn) {
+    forgotPasswordBtn.addEventListener('click', () => {
+        const enteredId = document.getElementById('login-email')?.value.trim() || '';
+        if (forgotPasswordNote) {
+            forgotPasswordNote.textContent = enteredId
+                ? `Password recovery instructions are sent to ${enteredId} once backend email service is connected.`
+                : 'Enter your Email or Login ID above to request password recovery.';
+        }
+    });
+}
+
+if (loginForm) {
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const loginId = document.getElementById('login-email')?.value.trim() || '';
+        const userAnswer = Number(humanAnswerInput?.value);
+
+        if (!loginId) {
+            if (humanErrorMsg) humanErrorMsg.textContent = 'Please enter your Email or Login ID.';
+            return;
+        }
+
+        if (Number.isNaN(userAnswer) || userAnswer !== expectedHumanAnswer) {
+            if (humanErrorMsg) humanErrorMsg.textContent = 'Incorrect human verification answer. Please try again.';
+            generateHumanChallenge();
+            return;
+        }
+
+        if (humanErrorMsg) humanErrorMsg.textContent = '';
+        const derivedName = loginId.includes('@') ? loginId.split('@')[0].replace(/[._-]+/g, ' ') : loginId;
+        completeSignIn(derivedName, loginId, 'Account Login');
+    });
+}
+
+if (signupForm) {
+    signupForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const loginId = signupLoginIdInput?.value.trim() || '';
+        const pw = signupPasswordInput?.value || '';
+        const confirmPw = signupConfirmPasswordInput?.value || '';
+
+        if (!loginId) {
+            if (signupErrorMsg) signupErrorMsg.textContent = 'Please enter an Email or Login ID.';
+            return;
+        }
+
+        if (!checkPasswordStrength(pw)) {
+            if (signupErrorMsg) signupErrorMsg.textContent = 'Please meet all strong password requirements listed above.';
+            return;
+        }
+
+        if (pw !== confirmPw) {
+            if (signupErrorMsg) signupErrorMsg.textContent = 'Passwords do not match.';
+            return;
+        }
+
+        if (signupErrorMsg) signupErrorMsg.textContent = '';
+        const derivedName = loginId.includes('@') ? loginId.split('@')[0].replace(/[._-]+/g, ' ') : loginId;
+        completeSignIn(derivedName, loginId, 'New Account');
+    });
+}
+
+function handleSocialAuth(provider) {
+    const msgTarget = signupForm && !signupForm.classList.contains('hidden') ? signupErrorMsg : humanErrorMsg;
+    if (msgTarget) {
+        msgTarget.textContent = `${provider} login is not connected yet. Please sign in using your Email/Login ID and complete the human verification below.`;
+    }
+}
+
+if (googleAuthBtn) googleAuthBtn.addEventListener('click', () => handleSocialAuth('Google'));
+if (facebookAuthBtn) facebookAuthBtn.addEventListener('click', () => handleSocialAuth('Facebook'));
+if (googleSignupBtn) googleSignupBtn.addEventListener('click', () => handleSocialAuth('Google'));
+if (facebookSignupBtn) facebookSignupBtn.addEventListener('click', () => handleSocialAuth('Facebook'));
+
+if (goToEnquiryBtn) {
+    goToEnquiryBtn.addEventListener('click', () => {
+        pendingEnquirySubmission = false;
+        if (authModal) authModal.classList.remove('open');
+    });
+}
+
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('apexCurrentUser');
+        pendingEnquirySubmission = false;
+        syncAuthUI();
+        if (authModal) authModal.classList.remove('open');
+    });
+}
+
+if (switchAccountBtn) {
+    switchAccountBtn.addEventListener('click', () => {
+        pendingEnquirySubmission = false;
+        openAuthModal('login');
+    });
+}
 
 syncAuthUI();
 
@@ -426,6 +452,7 @@ facultyBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
         const card = btn.closest('.faculty-card');
         const deptText = card ? card.querySelector('.faculty-dept').textContent : '';
+        if (!subjectSelect) return;
         if (deptText.includes('Physics')) subjectSelect.value = 'Physics';
         else if (deptText.includes('Chemistry')) subjectSelect.value = 'Chemistry';
         else if (deptText.includes('Mathematics')) subjectSelect.value = 'Mathematics';
@@ -434,120 +461,103 @@ facultyBtns.forEach((btn) => {
 });
 
 // =========================================
-// 6. ENQUIRY FORM SUBMISSION (TRIGGERS SIGN-IN ON SUBMIT)
+// 6. ENQUIRY FORM SUBMISSION (COMPULSORY HUMAN CHECK)
 // =========================================
 const enquiryForm = document.getElementById('enquiry-form');
 const formFeedback = document.getElementById('form-feedback');
+const GOOGLE_SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyJz-sSu-4FtpHzNFRlkaq6Ejv7MVET9LPib_9V8tcOuVPaiBRUAVwQdeakAIEXVM8/exec';
 
-function submitEnquiryPayload() {
-    const name = document.getElementById('student-name').value.trim();
-    const studentClass = document.getElementById('student-class').value;
-    const board = document.getElementById('student-board').value;
-    const subject = document.getElementById('student-subject').value;
-    const phone = document.getElementById('student-phone').value.trim();
-    const query = document.getElementById('student-query').value.trim();
+async function submitEnquiryPayload() {
+    const name = document.getElementById('student-name')?.value.trim() || '';
+    const studentClass = document.getElementById('student-class')?.value || '';
+    const board = document.getElementById('student-board')?.value || '';
+    const subject = document.getElementById('student-subject')?.value || '';
+    const phone = document.getElementById('student-phone')?.value.trim() || '';
+    const query = document.getElementById('student-query')?.value.trim() || '';
     const user = getCurrentUser();
 
     if (!name || !studentClass || !board || !subject || !phone) {
-        formFeedback.textContent = 'Please fill in all required fields before submitting.';
-        formFeedback.className = 'form-feedback error';
+        if (formFeedback) {
+            formFeedback.textContent = 'Please fill in all required fields before submitting.';
+            formFeedback.className = 'form-feedback error';
+        }
         return;
     }
 
-    const savedEnquiries = JSON.parse(localStorage.getItem('apexEnquiries') || '[]');
-    savedEnquiries.push({
-        signedInAccount: user ? user.id : 'guest',
-        authMethod: user ? user.method : 'None',
-        name,
-        studentClass,
+    const payload = {
+        studentName: name,
+        phone,
+        classGrade: studentClass,
         board,
         subject,
-        phone,
         query,
+        signedInAccount: user ? user.id : 'guest',
+        authMethod: user ? user.method : 'None'
+    };
+
+    const savedEnquiries = JSON.parse(localStorage.getItem('apexEnquiries') || '[]');
+    savedEnquiries.push({
+        ...payload,
         submittedAt: new Date().toISOString()
     });
     localStorage.setItem('apexEnquiries', JSON.stringify(savedEnquiries));
 
-    formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your enquiry for <strong>${subject}</strong> (${studentClass}, ${board}) has been recorded under <strong>${user ? user.name : 'your account'}</strong>. Our Barasat centre (PFGH+7XJ, Helabattala, Noapara) will reach out on <strong>${phone}</strong>.`;
-    formFeedback.className = 'form-feedback success';
-    enquiryForm.reset();
-    if (user) {
-        document.getElementById('student-name').value = user.name;
+    if (formFeedback) {
+        formFeedback.textContent = 'Sending your enquiry...';
+        formFeedback.className = 'form-feedback';
+    }
+
+    try {
+        await fetch(GOOGLE_SHEET_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8'
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (formFeedback) {
+            formFeedback.innerHTML = `Thank you, <strong>${name}</strong>! Your enquiry for <strong>${subject}</strong> (${studentClass}, ${board}) has been recorded under <strong>${user ? user.name : 'your account'}</strong>. Our Barasat centre (PFGH+7XJ, Helabattala, Noapara) will reach out on <strong>${phone}</strong>.`;
+            formFeedback.className = 'form-feedback success';
+        }
+        if (enquiryForm) enquiryForm.reset();
+        if (user && document.getElementById('student-name')) {
+            document.getElementById('student-name').value = user.name;
+        }
+    } catch (error) {
+        if (formFeedback) {
+            formFeedback.textContent = 'Enquiry saved locally, but network sync failed. Please try again.';
+            formFeedback.className = 'form-feedback error';
+        }
     }
 }
 
-enquiryForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('student-name').value.trim();
-    const studentClass = document.getElementById('student-class').value;
-    const board = document.getElementById('student-board').value;
-    const subject = document.getElementById('student-subject').value;
-    const phone = document.getElementById('student-phone').value.trim();
+if (enquiryForm) {
+    enquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('student-name')?.value.trim() || '';
+        const studentClass = document.getElementById('student-class')?.value || '';
+        const board = document.getElementById('student-board')?.value || '';
+        const subject = document.getElementById('student-subject')?.value || '';
+        const phone = document.getElementById('student-phone')?.value.trim() || '';
 
-    if (!name || !studentClass || !board || !subject || !phone) {
-        formFeedback.textContent = 'Please fill in all required fields before submitting.';
-        formFeedback.className = 'form-feedback error';
-        return;
-    }
+        if (!name || !studentClass || !board || !subject || !phone) {
+            if (formFeedback) {
+                formFeedback.textContent = 'Please fill in all required fields before submitting.';
+                formFeedback.className = 'form-feedback error';
+            }
+            return;
+        }
 
-    if (!getCurrentUser()) {
         pendingEnquirySubmission = true;
         openAuthModal('login');
-        return;
-    }
-
-    submitEnquiryPayload();
-});
+    });
+}
 
 // =========================================
 // 7. GALLERY COLLAGE LIGHTBOX
 // =========================================
 const collageTiles = Array.from(document.querySelectorAll('.collage-tile'));
 const lightboxModal = document.getElementById('lightbox-modal');
-const lightboxImg = document.getElementById('lightbox-img');
-const closeLightboxBtn = document.getElementById('close-lightbox-btn');
-const prevLightboxBtn = document.getElementById('lightbox-prev-btn');
-const nextLightboxBtn = document.getElementById('lightbox-next-btn');
-
-let activeTileIndex = 0;
-
-function showTileInLightbox(index) {
-    if (!collageTiles.length || !lightboxImg) return;
-    activeTileIndex = ((index % collageTiles.length) + collageTiles.length) % collageTiles.length;
-    const imgEl = collageTiles[activeTileIndex].querySelector('img');
-    if (imgEl && imgEl.getAttribute('src')) {
-        lightboxImg.src = imgEl.getAttribute('src');
-        lightboxImg.alt = imgEl.getAttribute('alt') || 'THE APEX wall of memories';
-    }
-}
-
-function openCollageLightbox(index) {
-    if (!lightboxModal) return;
-    showTileInLightbox(index);
-    lightboxModal.classList.add('open');
-}
-
-function closeCollageLightbox() {
-    if (lightboxModal) lightboxModal.classList.remove('open');
-}
-
-collageTiles.forEach((tile, idx) => {
-    tile.addEventListener('click', () => openCollageLightbox(idx));
-});
-
-if (closeLightboxBtn) closeLightboxBtn.addEventListener('click', closeCollageLightbox);
-if (prevLightboxBtn) prevLightboxBtn.addEventListener('click', () => showTileInLightbox(activeTileIndex - 1));
-if (nextLightboxBtn) nextLightboxBtn.addEventListener('click', () => showTileInLightbox(activeTileIndex + 1));
-
-if (lightboxModal) {
-    lightboxModal.addEventListener('click', (e) => {
-        if (e.target === lightboxModal) closeCollageLightbox();
-    });
-}
-
-document.addEventListener('keydown', (e) => {
-    if (!lightboxModal || !lightboxModal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeCollageLightbox();
-    if (e.key === 'ArrowLeft') showTileInLightbox(activeTileIndex - 1);
-    if (e.key === 'ArrowRight') showTileInLightbox(activeTileIndex + 1);
-});
+const lightboxImg = document.get
